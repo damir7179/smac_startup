@@ -1,0 +1,1471 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>S.M.A.C — Smart Medical Advanced Care</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --primary: #0A6EBD;
+    --primary-dark: #064F8C;
+    --primary-light: #E6F3FB;
+    --accent: #00C49A;
+    --accent-dark: #008F70;
+    --text: #0F1D2E;
+    --text-muted: #5A6E84;
+    --text-light: #94A8BB;
+    --bg: #F5F8FC;
+    --white: #FFFFFF;
+    --border: #DDE7F0;
+    --shadow: 0 2px 16px rgba(10,110,189,0.08);
+    --shadow-hover: 0 8px 32px rgba(10,110,189,0.16);
+    --radius: 12px;
+    --radius-sm: 8px;
+    --radius-lg: 20px;
+  }
+
+  body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  /* TOP BAR */
+  .topbar {
+    background: var(--primary-dark);
+    color: rgba(255,255,255,0.85);
+    font-size: 13px;
+    padding: 8px 0;
+  }
+  .topbar-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .topbar a { color: rgba(255,255,255,0.85); text-decoration: none; }
+  .topbar a:hover { color: #fff; }
+  .topbar-left, .topbar-right { display: flex; align-items: center; gap: 20px; }
+  .topbar-item { display: flex; align-items: center; gap: 6px; }
+  .topbar-item svg { width: 14px; height: 14px; opacity: 0.7; flex-shrink: 0; }
+
+  /* NAV */
+  nav {
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 12px rgba(10,110,189,0.06);
+  }
+  .nav-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    height: 68px;
+    gap: 32px;
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    flex-shrink: 0;
+  }
+  .logo-icon {
+    width: 40px;
+    height: 40px;
+    background: var(--primary);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .logo-icon svg { width: 22px; height: 22px; color: white; }
+  .logo-text { line-height: 1.2; }
+  .logo-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--primary);
+    letter-spacing: 0.5px;
+  }
+  .logo-sub {
+    font-size: 10px;
+    color: var(--text-muted);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex: 1;
+  }
+  .nav-links a {
+    text-decoration: none;
+    color: var(--text-muted);
+    font-size: 14px;
+    font-weight: 500;
+    padding: 8px 14px;
+    border-radius: var(--radius-sm);
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .nav-links a:hover, .nav-links a.active {
+    color: var(--primary);
+    background: var(--primary-light);
+  }
+
+  .nav-cta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+  }
+  .nav-phone {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+    text-decoration: none;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    border: none;
+    font-family: inherit;
+  }
+  .btn-primary {
+    background: var(--primary);
+    color: white;
+  }
+  .btn-primary:hover {
+    background: var(--primary-dark);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-hover);
+  }
+  .btn-outline {
+    background: transparent;
+    color: var(--primary);
+    border: 1.5px solid var(--primary);
+  }
+  .btn-outline:hover {
+    background: var(--primary-light);
+  }
+  .btn-accent {
+    background: var(--accent);
+    color: white;
+  }
+  .btn-accent:hover {
+    background: var(--accent-dark);
+    transform: translateY(-1px);
+  }
+  .btn svg { width: 16px; height: 16px; }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, #064F8C 0%, #0A6EBD 50%, #0E8BE8 100%);
+    color: white;
+    padding: 64px 24px 0;
+    overflow: hidden;
+    position: relative;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 400px; height: 400px;
+    background: rgba(255,255,255,0.04);
+    border-radius: 50%;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: 40px; left: -60px;
+    width: 300px; height: 300px;
+    background: rgba(0,196,154,0.08);
+    border-radius: 50%;
+  }
+  .hero-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: end;
+    position: relative;
+    z-index: 1;
+  }
+  .hero-left { padding-bottom: 64px; }
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255,255,255,0.12);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.2);
+    padding: 6px 14px;
+    border-radius: 100px;
+    font-size: 13px;
+    margin-bottom: 24px;
+    font-weight: 500;
+  }
+  .badge-dot { width: 7px; height: 7px; background: var(--accent); border-radius: 50%; animation: pulse 2s infinite; }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.6; transform: scale(1.3); }
+  }
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: 46px;
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 20px;
+    letter-spacing: -0.5px;
+  }
+  .hero h1 span { color: #7DDFFF; }
+  .hero p {
+    font-size: 17px;
+    opacity: 0.85;
+    line-height: 1.7;
+    margin-bottom: 32px;
+    max-width: 440px;
+  }
+  .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+
+  .hero-stats {
+    display: flex;
+    gap: 32px;
+    margin-top: 40px;
+    padding-top: 32px;
+    border-top: 1px solid rgba(255,255,255,0.15);
+  }
+  .stat-item {}
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: white;
+  }
+  .stat-num span { color: var(--accent); }
+  .stat-label { font-size: 13px; opacity: 0.7; }
+
+  .hero-right {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding-bottom: 0;
+  }
+
+  /* SEARCH CARD in hero */
+  .search-card {
+    background: white;
+    border-radius: var(--radius-lg);
+    padding: 28px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+    color: var(--text);
+  }
+  .search-card h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    color: var(--text);
+  }
+  .search-tabs {
+    display: flex;
+    gap: 4px;
+    background: var(--bg);
+    padding: 4px;
+    border-radius: var(--radius-sm);
+    margin-bottom: 20px;
+  }
+  .stab {
+    flex: 1;
+    padding: 8px;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 600;
+    border-radius: 6px;
+    cursor: pointer;
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    font-family: inherit;
+    transition: all 0.2s;
+  }
+  .stab.active {
+    background: white;
+    color: var(--primary);
+    box-shadow: 0 1px 6px rgba(0,0,0,0.1);
+  }
+  .search-field {
+    margin-bottom: 14px;
+  }
+  .search-field label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    margin-bottom: 6px;
+  }
+  .search-field select,
+  .search-field input {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    font-family: inherit;
+    color: var(--text);
+    background: var(--white);
+    transition: border 0.2s;
+    appearance: none;
+    -webkit-appearance: none;
+  }
+  .search-field select:focus,
+  .search-field input:focus {
+    outline: none;
+    border-color: var(--primary);
+  }
+  .search-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+  /* SPECIALTIES */
+  .section {
+    padding: 64px 24px;
+  }
+  .section-inner { max-width: 1200px; margin: 0 auto; }
+  .section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 32px;
+  }
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.2;
+  }
+  .section-title span { color: var(--primary); }
+  .section-sub {
+    font-size: 14px;
+    color: var(--text-muted);
+    margin-top: 6px;
+  }
+
+  /* QUICK SPECIALTIES */
+  .quick-specs {
+    background: white;
+    border-radius: var(--radius-lg);
+    padding: 24px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 48px;
+  }
+  .spec-chip {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 18px;
+    border: 1.5px solid var(--border);
+    border-radius: 100px;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-muted);
+    background: white;
+    text-decoration: none;
+  }
+  .spec-chip:hover, .spec-chip.active {
+    border-color: var(--primary);
+    color: var(--primary);
+    background: var(--primary-light);
+  }
+  .spec-chip-icon {
+    width: 32px; height: 32px;
+    background: var(--primary-light);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+
+  /* DOCTOR CARDS */
+  .doctors-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 20px;
+  }
+  .doctor-card {
+    background: white;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: all 0.3s;
+    cursor: pointer;
+  }
+  .doctor-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-hover);
+  }
+  .doctor-photo {
+    width: 100%;
+    height: 180px;
+    background: linear-gradient(135deg, var(--primary-light), #C8E6F9);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 64px;
+    position: relative;
+  }
+  .doctor-badge-online {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: var(--accent);
+    color: white;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 100px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .doctor-badge-online::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: white;
+    border-radius: 50%;
+  }
+  .doctor-info { padding: 16px; }
+  .doctor-name {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+  .doctor-spec {
+    font-size: 13px;
+    color: var(--primary);
+    font-weight: 500;
+    margin-bottom: 10px;
+  }
+  .doctor-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--text-muted);
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+  }
+  .doctor-rating { display: flex; align-items: center; gap: 4px; }
+  .star { color: #F59E0B; }
+  .doctor-exp { display: flex; align-items: center; gap: 4px; }
+  .doctor-price {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text);
+    margin-top: 10px;
+  }
+  .doctor-price span { color: var(--text-muted); font-weight: 400; }
+
+  /* SPECIALTIES GRID */
+  .specs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 16px;
+  }
+  .spec-card {
+    background: white;
+    border-radius: var(--radius-lg);
+    padding: 20px 16px;
+    text-align: center;
+    box-shadow: var(--shadow);
+    cursor: pointer;
+    transition: all 0.3s;
+    border: 1.5px solid transparent;
+    text-decoration: none;
+    color: inherit;
+    display: block;
+  }
+  .spec-card:hover {
+    border-color: var(--primary);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-hover);
+  }
+  .spec-icon {
+    width: 52px; height: 52px;
+    background: var(--primary-light);
+    border-radius: 14px;
+    margin: 0 auto 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+  }
+  .spec-name {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+  .spec-count { font-size: 12px; color: var(--text-muted); }
+
+  /* CLINICS */
+  .clinics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+  }
+  .clinic-card {
+    background: white;
+    border-radius: var(--radius-lg);
+    padding: 20px;
+    box-shadow: var(--shadow);
+    transition: all 0.3s;
+    cursor: pointer;
+    border: 1.5px solid transparent;
+  }
+  .clinic-card:hover {
+    border-color: var(--primary);
+    box-shadow: var(--shadow-hover);
+  }
+  .clinic-header { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+  .clinic-logo {
+    width: 48px; height: 48px;
+    background: var(--primary-light);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+  }
+  .clinic-name { font-size: 15px; font-weight: 700; color: var(--text); }
+  .clinic-type { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+  .clinic-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+  .tag {
+    padding: 4px 10px;
+    background: var(--bg);
+    border-radius: 100px;
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 500;
+  }
+  .tag.open { background: #E6FAF5; color: var(--accent-dark); }
+  .tag.h24 { background: #FEF3E2; color: #92400E; }
+  .clinic-footer { display: flex; justify-content: space-between; align-items: center; padding-top: 12px; border-top: 1px solid var(--border); font-size: 13px; color: var(--text-muted); }
+  .clinic-rating { display: flex; align-items: center; gap: 4px; }
+
+  /* SERVICES */
+  .services-list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  .service-card {
+    background: white;
+    border-radius: var(--radius-lg);
+    padding: 28px 24px;
+    box-shadow: var(--shadow);
+    transition: all 0.3s;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+  }
+  .service-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--primary);
+    transform: scaleX(0);
+    transition: transform 0.3s;
+  }
+  .service-card:hover::after { transform: scaleX(1); }
+  .service-card:hover { box-shadow: var(--shadow-hover); }
+  .service-icon {
+    width: 56px; height: 56px;
+    background: var(--primary-light);
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    margin-bottom: 16px;
+  }
+  .service-title { font-size: 17px; font-weight: 700; margin-bottom: 8px; }
+  .service-desc { font-size: 13px; color: var(--text-muted); line-height: 1.6; }
+
+  /* CTA BANNER */
+  .cta-banner {
+    background: linear-gradient(135deg, #064F8C 0%, #0A6EBD 100%);
+    border-radius: var(--radius-lg);
+    padding: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+    color: white;
+    position: relative;
+    overflow: hidden;
+  }
+  .cta-banner::before {
+    content: '';
+    position: absolute;
+    right: -40px; top: -40px;
+    width: 200px; height: 200px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 50%;
+  }
+  .cta-text h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+  .cta-text p { opacity: 0.8; font-size: 15px; }
+  .cta-actions { display: flex; gap: 12px; flex-shrink: 0; flex-wrap: wrap; }
+
+  /* MODAL */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15,29,46,0.6);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    backdrop-filter: blur(4px);
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: white;
+    border-radius: var(--radius-lg);
+    padding: 36px;
+    width: 100%;
+    max-width: 520px;
+    box-shadow: 0 24px 80px rgba(0,0,0,0.2);
+    position: relative;
+    animation: modalIn 0.3s ease;
+  }
+  @keyframes modalIn {
+    from { opacity: 0; transform: scale(0.95) translateY(20px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+  }
+  .modal-close {
+    position: absolute;
+    top: 16px; right: 16px;
+    width: 32px; height: 32px;
+    background: var(--bg);
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-muted);
+    transition: all 0.2s;
+  }
+  .modal-close:hover { background: var(--border); color: var(--text); }
+  .modal-title { font-family: 'Syne', sans-serif; font-size: 22px; font-weight: 700; margin-bottom: 6px; }
+  .modal-sub { font-size: 14px; color: var(--text-muted); margin-bottom: 24px; }
+  .form-group { margin-bottom: 16px; }
+  .form-group label { display: block; font-size: 13px; font-weight: 600; color: var(--text-muted); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.6px; }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    font-family: inherit;
+    color: var(--text);
+    background: var(--white);
+    transition: border 0.2s;
+    resize: vertical;
+  }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+  }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+  /* SUCCESS */
+  .success-state { text-align: center; padding: 20px 0; }
+  .success-icon {
+    width: 72px; height: 72px;
+    background: #E6FAF5;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 36px;
+    margin: 0 auto 20px;
+  }
+  .success-state h3 { font-family: 'Syne', sans-serif; font-size: 22px; font-weight: 700; margin-bottom: 10px; }
+  .success-state p { color: var(--text-muted); font-size: 14px; }
+
+  /* FOOTER */
+  footer {
+    background: #0A1929;
+    color: rgba(255,255,255,0.7);
+    padding: 56px 24px 24px;
+    margin-top: 80px;
+  }
+  .footer-inner { max-width: 1200px; margin: 0 auto; }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 48px;
+    margin-bottom: 48px;
+  }
+  .footer-brand .logo-name { color: #7DDFFF; font-size: 20px; }
+  .footer-brand .logo-sub { color: rgba(255,255,255,0.4); }
+  .footer-desc { font-size: 13px; line-height: 1.7; margin-top: 16px; margin-bottom: 20px; }
+  .footer-col h4 { font-size: 13px; font-weight: 700; color: white; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 16px; }
+  .footer-col ul { list-style: none; }
+  .footer-col li { margin-bottom: 10px; }
+  .footer-col a { color: rgba(255,255,255,0.6); text-decoration: none; font-size: 14px; transition: color 0.2s; }
+  .footer-col a:hover { color: white; }
+  .footer-bottom { border-top: 1px solid rgba(255,255,255,0.08); padding-top: 24px; display: flex; justify-content: space-between; align-items: center; font-size: 13px; flex-wrap: wrap; gap: 12px; }
+  .footer-social { display: flex; gap: 10px; }
+  .social-btn {
+    width: 36px; height: 36px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(255,255,255,0.6);
+    text-decoration: none;
+    font-size: 14px;
+    transition: all 0.2s;
+  }
+  .social-btn:hover { background: var(--primary); color: white; }
+
+  /* UTILS */
+  .see-all { font-size: 14px; color: var(--primary); font-weight: 600; text-decoration: none; display: flex; align-items: center; gap: 4px; }
+  .see-all:hover { text-decoration: underline; }
+  .bg-white-section { background: white; }
+
+  /* STEPS */
+  .steps-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+  }
+  .step-card {
+    text-align: center;
+    padding: 32px 20px;
+  }
+  .step-num {
+    width: 52px; height: 52px;
+    background: var(--primary);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Syne', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    margin: 0 auto 16px;
+    position: relative;
+  }
+  .step-num::after {
+    content: '';
+    position: absolute;
+    right: -100%;
+    width: 100%;
+    height: 2px;
+    background: var(--border);
+    top: 50%;
+    transform: translateY(-50%);
+  }
+  .step-card:last-child .step-num::after { display: none; }
+  .step-title { font-size: 15px; font-weight: 700; margin-bottom: 8px; }
+  .step-desc { font-size: 13px; color: var(--text-muted); }
+
+  @media (max-width: 900px) {
+    .hero-inner { grid-template-columns: 1fr; }
+    .hero-right { display: none; }
+    .hero h1 { font-size: 32px; }
+    .services-list { grid-template-columns: 1fr 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .steps-grid { grid-template-columns: 1fr 1fr; }
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="topbar-left">
+      <span class="topbar-item">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+        г.Самарканд
+      </span>
+      <span class="topbar-item">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6A19.79 19.79 0 012.12 4.18 2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+        <a href="tel:+998712310518">+998 (71) 231-05-18</a>
+      </span>
+    </div>
+    <div class="topbar-right">
+      <span class="topbar-item">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+        Пн–Вс: 08:00–22:00
+      </span>
+      <a href="#">Ru</a>
+      <a href="#">Uz</a>
+    </div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="logo">
+      <div class="logo-icon">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+        </svg>
+      </div>
+      <div class="logo-text">
+        <div class="logo-name">S.M.A.C</div>
+        <div class="logo-sub">Smart Medical Advanced Care</div>
+      </div>
+    </a>
+
+    <div class="nav-links">
+      <a href="#doctors" class="active">Приём к врачу</a>
+      <a href="#analyses">Анализы</a>
+      <a href="#diagnostics">Диагностика</a>
+      <a href="#services">Услуги</a>
+      <a href="#clinics">Клиники</a>
+      <a href="#promotions">Акции</a>
+    </div>
+
+    <div class="nav-cta">
+      <a href="tel:+998712310518" class="nav-phone">+998 71 231-05-18</a>
+      <button class="btn btn-primary" onclick="openModal()">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+        Записаться
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div class="hero-badge">
+        <span class="badge-dot"></span>
+        Онлайн запись доступна 24/7
+      </div>
+      <h1>Запись к лучшим врачам <span>Самарканд</span></h1>
+      <p>S.M.A.C объединяет более 1000 врачей и 230 клиник Самарканда. Умная медицина — быстро, удобно и надёжно.</p>
+      <div class="hero-actions">
+        <button class="btn btn-accent" onclick="openModal()" style="font-size:15px; padding:14px 28px;">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="width:18px;height:18px;"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+          Записаться к врачу
+        </button>
+        <a href="#doctors" class="btn btn-outline" style="background:rgba(255,255,255,0.1); border-color:rgba(255,255,255,0.3); color:white; font-size:15px; padding:14px 28px;">
+          Найти врача
+        </a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <div class="stat-num">1000<span>+</span></div>
+          <div class="stat-label">Врачей</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">230<span>+</span></div>
+          <div class="stat-label">Клиник</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">50K<span>+</span></div>
+          <div class="stat-label">Пациентов</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">4.9<span>★</span></div>
+          <div class="stat-label">Рейтинг</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <!-- SEARCH CARD -->
+      <div class="search-card">
+        <h3>🔍 Найти врача или услугу</h3>
+        <div class="search-tabs">
+          <button class="stab active">Врач</button>
+          <button class="stab">Клиника</button>
+          <button class="stab">Услуга</button>
+          <button class="stab">Анализ</button>
+        </div>
+        <div class="search-field">
+          <label>Специализация</label>
+          <select>
+            <option value="">— Выберите специалиста —</option>
+            <option>Кардиолог</option>
+            <option>Терапевт</option>
+            <option>Стоматолог</option>
+            <option>Невролог</option>
+            <option>Педиатр</option>
+            <option>Гинеколог</option>
+            <option>Уролог</option>
+            <option>Офтальмолог</option>
+          </select>
+        </div>
+        <div class="search-row">
+          <div class="search-field">
+            <label>Дата</label>
+            <input type="date" id="searchDate">
+          </div>
+          <div class="search-field">
+            <label>Район</label>
+            <select>
+              <option value="">Весь Самарканд</option>
+              <option>Юнусабад</option>
+              <option>Чиланзар</option>
+              <option>Яккасарай</option>
+              <option>Мирзо-Улугбек</option>
+            </select>
+          </div>
+        </div>
+        <button class="btn btn-primary" style="width:100%; justify-content:center; padding:13px;" onclick="openModal()">
+          Найти и записаться →
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section bg-white-section">
+  <div class="section-inner">
+    <div class="section-header" style="justify-content:center; text-align:center; flex-direction:column; align-items:center;">
+      <h2 class="section-title">Как это <span>работает</span></h2>
+      <p class="section-sub">Запись к врачу за несколько минут</p>
+    </div>
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-num">1</div>
+        <div class="step-title">Выберите врача</div>
+        <div class="step-desc">Найдите специалиста по специализации, рейтингу или клинике</div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">2</div>
+        <div class="step-title">Выберите время</div>
+        <div class="step-desc">Удобная дата и время. Видим свободные слоты в реальном времени</div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">3</div>
+        <div class="step-title">Подтвердите запись</div>
+        <div class="step-desc">Заполните короткую форму. Подтверждение придёт в SMS</div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">4</div>
+        <div class="step-title">Приходите на приём</div>
+        <div class="step-desc">Напоминание за 1 час. Врач уже знает о вашем визите</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SPECIALTIES -->
+<section class="section" id="doctors">
+  <div class="section-inner">
+    <div class="section-header">
+      <div>
+        <h2 class="section-title">Специалисты <span>SMAC</span></h2>
+        <p class="section-sub">Более 60 специализаций, 1000+ сертифицированных врачей</p>
+      </div>
+      <a href="#" class="see-all">Все врачи →</a>
+    </div>
+
+    <div class="specs-grid" style="margin-bottom:40px;">
+      <a href="#" class="spec-card">
+        <div class="spec-icon">❤️</div>
+        <div class="spec-name">Кардиолог</div>
+        <div class="spec-count">47 врачей</div>
+      </a>
+      <a href="#" class="spec-card">
+        <div class="spec-icon">🦷</div>
+        <div class="spec-name">Стоматолог</div>
+        <div class="spec-count">89 врачей</div>
+      </a>
+      <a href="#" class="spec-card">
+        <div class="spec-icon">🧠</div>
+        <div class="spec-name">Невролог</div>
+        <div class="spec-count">31 врач</div>
+      </a>
+      <a href="#" class="spec-card">
+        <div class="spec-icon">👶</div>
+        <div class="spec-name">Педиатр</div>
+        <div class="spec-count">65 врачей</div>
+      </a>
+      <a href="#" class="spec-card">
+        <div class="spec-icon">👁️</div>
+        <div class="spec-name">Офтальмолог</div>
+        <div class="spec-count">28 врачей</div>
+      </a>
+      <a href="#" class="spec-card">
+        <div class="spec-icon">🦴</div>
+        <div class="spec-name">Ортопед</div>
+        <div class="spec-count">22 врача</div>
+      </a>
+      <a href="#" class="spec-card">
+        <div class="spec-icon">🩺</div>
+        <div class="spec-name">Терапевт</div>
+        <div class="spec-count">112 врачей</div>
+      </a>
+      <a href="#" class="spec-card">
+        <div class="spec-icon">🫁</div>
+        <div class="spec-name">Пульмонолог</div>
+        <div class="spec-count">19 врачей</div>
+      </a>
+    </div>
+
+    <!-- DOCTOR CARDS -->
+    <div class="doctors-grid">
+      <div class="doctor-card" onclick="openModalForDoctor('Акрамов Бобур Шавкатович', 'Кардиолог')">
+        <div class="doctor-photo">
+          👨‍⚕️
+          <span class="doctor-badge-online">Онлайн</span>
+        </div>
+        <div class="doctor-info">
+          <div class="doctor-name">Акрамов Б.Ш.</div>
+          <div class="doctor-spec">Кардиолог</div>
+          <div class="doctor-meta">
+            <span class="doctor-rating"><span class="star">★</span> 4.9 (128)</span>
+            <span class="doctor-exp">🏅 18 лет опыта</span>
+          </div>
+          <div class="doctor-price">от 150 000 сум <span>/ приём</span></div>
+        </div>
+      </div>
+      <div class="doctor-card" onclick="openModalForDoctor('Юсупова Малика Рашидовна', 'Невролог')">
+        <div class="doctor-photo" style="background: linear-gradient(135deg, #FDE8F0, #F9C8DC);">
+          👩‍⚕️
+        </div>
+        <div class="doctor-info">
+          <div class="doctor-name">Юсупова М.Р.</div>
+          <div class="doctor-spec">Невролог</div>
+          <div class="doctor-meta">
+            <span class="doctor-rating"><span class="star">★</span> 4.8 (94)</span>
+            <span class="doctor-exp">🏅 12 лет опыта</span>
+          </div>
+          <div class="doctor-price">от 120 000 сум <span>/ приём</span></div>
+        </div>
+      </div>
+      <div class="doctor-card" onclick="openModalForDoctor('Хасанов Санжар Улугбекович', 'Стоматолог')">
+        <div class="doctor-photo" style="background: linear-gradient(135deg, #E8F5E9, #C8E6C9);">
+          👨‍⚕️
+          <span class="doctor-badge-online">Онлайн</span>
+        </div>
+        <div class="doctor-info">
+          <div class="doctor-name">Хасанов С.У.</div>
+          <div class="doctor-spec">Стоматолог</div>
+          <div class="doctor-meta">
+            <span class="doctor-rating"><span class="star">★</span> 5.0 (210)</span>
+            <span class="doctor-exp">🏅 9 лет опыта</span>
+          </div>
+          <div class="doctor-price">от 100 000 сум <span>/ приём</span></div>
+        </div>
+      </div>
+      <div class="doctor-card" onclick="openModalForDoctor('Саидова Нилуфар Азизовна', 'Педиатр')">
+        <div class="doctor-photo" style="background: linear-gradient(135deg, #FFF3E0, #FFE0B2);">
+          👩‍⚕️
+        </div>
+        <div class="doctor-info">
+          <div class="doctor-name">Саидова Н.А.</div>
+          <div class="doctor-spec">Педиатр</div>
+          <div class="doctor-meta">
+            <span class="doctor-rating"><span class="star">★</span> 4.9 (176)</span>
+            <span class="doctor-exp">🏅 15 лет опыта</span>
+          </div>
+          <div class="doctor-price">от 130 000 сум <span>/ приём</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="section bg-white-section" id="services">
+  <div class="section-inner">
+    <div class="section-header">
+      <div>
+        <h2 class="section-title">Медицинские <span>услуги</span></h2>
+        <p class="section-sub">Полный спектр диагностики и лечения</p>
+      </div>
+      <a href="#" class="see-all">Все услуги →</a>
+    </div>
+    <div class="services-list">
+      <div class="service-card">
+        <div class="service-icon">🧪</div>
+        <div class="service-title">Анализы</div>
+        <div class="service-desc">ОАК, биохимия, гормоны, ПЦР, иммунология и более 500 видов лабораторных исследований</div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🔬</div>
+        <div class="service-title">Диагностика</div>
+        <div class="service-desc">УЗИ, МРТ, КТ, рентген, эхокардиография, УЗДГ сосудов</div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">💊</div>
+        <div class="service-title">Лечение</div>
+        <div class="service-desc">Консультации, процедуры, физиотерапия, операции в лучших клиниках города</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CLINICS -->
+<section class="section" id="clinics">
+  <div class="section-inner">
+    <div class="section-header">
+      <div>
+        <h2 class="section-title">Популярные <span>клиники</span></h2>
+        <p class="section-sub">230+ проверенных медицинских центров Ташкента</p>
+      </div>
+      <a href="#" class="see-all">Все клиники →</a>
+    </div>
+
+    <!-- FILTER TAGS -->
+    <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:24px;">
+      <span class="tag open" style="cursor:pointer; padding:8px 16px; font-size:13px; font-weight:600;">● Открыто сейчас</span>
+      <span class="tag h24" style="cursor:pointer; padding:8px 16px; font-size:13px; font-weight:600;">⏰ Работает 24/7</span>
+      <span class="tag" style="cursor:pointer; padding:8px 16px; font-size:13px; font-weight:600;">📅 Онлайн запись</span>
+      <span class="tag" style="cursor:pointer; padding:8px 16px; font-size:13px; font-weight:600;">📆 По выходным</span>
+    </div>
+
+    <div class="clinics-grid">
+      <div class="clinic-card">
+        <div class="clinic-header">
+          <div class="clinic-logo">🏥</div>
+          <div>
+            <div class="clinic-name">MDS Servis</div>
+            <div class="clinic-type">Многопрофильный медцентр</div>
+          </div>
+        </div>
+        <div class="clinic-tags">
+          <span class="tag open">● Открыто</span>
+          <span class="tag">УЗИ</span>
+          <span class="tag">МРТ</span>
+          <span class="tag">Лаборатория</span>
+        </div>
+        <div class="clinic-footer">
+          <span class="clinic-rating"><span class="star">★</span> 4.8 · 342 отзыва</span>
+          <button class="btn btn-primary" style="padding:8px 16px; font-size:13px;" onclick="openModal()">Записаться</button>
+        </div>
+      </div>
+      <div class="clinic-card">
+        <div class="clinic-header">
+          <div class="clinic-logo" style="background:#FFF3E0;">🏨</div>
+          <div>
+            <div class="clinic-name">Hayat Medical Centre</div>
+            <div class="clinic-type">Частная клиника премиум</div>
+          </div>
+        </div>
+        <div class="clinic-tags">
+          <span class="tag h24">⏰ 24/7</span>
+          <span class="tag">Кардиология</span>
+          <span class="tag">Хирургия</span>
+        </div>
+        <div class="clinic-footer">
+          <span class="clinic-rating"><span class="star">★</span> 4.9 · 521 отзыв</span>
+          <button class="btn btn-primary" style="padding:8px 16px; font-size:13px;" onclick="openModal()">Записаться</button>
+        </div>
+      </div>
+      <div class="clinic-card">
+        <div class="clinic-header">
+          <div class="clinic-logo" style="background:#E8F5E9;">🧬</div>
+          <div>
+            <div class="clinic-name">Swiss Lab</div>
+            <div class="clinic-type">Лаборатория и диагностика</div>
+          </div>
+        </div>
+        <div class="clinic-tags">
+          <span class="tag open">● Открыто</span>
+          <span class="tag">Анализы</span>
+          <span class="tag">ПЦР</span>
+          <span class="tag">Гормоны</span>
+        </div>
+        <div class="clinic-footer">
+          <span class="clinic-rating"><span class="star">★</span> 4.7 · 189 отзывов</span>
+          <button class="btn btn-primary" style="padding:8px 16px; font-size:13px;" onclick="openModal()">Записаться</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<section class="section">
+  <div class="section-inner">
+    <div class="cta-banner">
+      <div class="cta-text">
+        <h2>Запишитесь прямо сейчас</h2>
+        <p>Онлайн запись 24/7. Подтверждение за 5 минут. Напоминание в SMS</p>
+      </div>
+      <div class="cta-actions">
+        <button class="btn btn-accent" style="font-size:15px; padding:14px 28px;" onclick="openModal()">
+          Записаться к врачу
+        </button>
+        <a href="tel:+998712310518" class="btn" style="background:rgba(255,255,255,0.12); color:white; border:1.5px solid rgba(255,255,255,0.25); font-size:15px; padding:14px 28px;">
+          📞 Позвонить нам
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo">
+          <div class="logo-icon">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+            </svg>
+          </div>
+          <div class="logo-text">
+            <div class="logo-name">S.M.A.C</div>
+            <div class="logo-sub">Smart Medical Advanced Care</div>
+          </div>
+        </div>
+        <p class="footer-desc">Умная платформа для записи к врачам Ташкента. Более 1000 врачей и 230 клиник. Запись онлайн 24/7.</p>
+        <div class="footer-social">
+          <a href="#" class="social-btn">📱</a>
+          <a href="#" class="social-btn">✈️</a>
+          <a href="#" class="social-btn">📘</a>
+          <a href="#" class="social-btn">📷</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Услуги</h4>
+        <ul>
+          <li><a href="#">Приём к врачу</a></li>
+          <li><a href="#">Анализы</a></li>
+          <li><a href="#">Диагностика</a></li>
+          <li><a href="#">Онлайн консультация</a></li>
+          <li><a href="#">Вызов врача на дом</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Клиники</h4>
+        <ul>
+          <li><a href="#">Найти клинику</a></li>
+          <li><a href="#">Открыто сейчас</a></li>
+          <li><a href="#">Работает 24/7</a></li>
+          <li><a href="#">Добавить клинику</a></li>
+          <li><a href="#">Акции</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Контакты</h4>
+        <ul>
+          <li><a href="#">📍 ул. Сайрам 25, Самарканд</a></li>
+          <li><a href="tel:+998712310518">📞 +998 71 231-05-18</a></li>
+          <li><a href="mailto:info@smac.uz">✉️ info@smac.uz</a></li>
+          <li><a href="#">О компании</a></li>
+          <li><a href="#">Политика конфиденциальности</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 S.M.A.C — Smart Medical Advanced Care. Все права защищены.</span>
+      <span>Самарканл, Узбекистан</span>
+    </div>
+  </div>
+</footer>
+
+<!-- BOOKING MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="handleOverlayClick(event)">
+  <div class="modal" id="modalBox">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+
+    <div id="formState">
+      <div class="modal-title">Запись к врачу</div>
+      <p class="modal-sub" id="modalSubtitle">Заполните форму — мы свяжемся с вами для подтверждения</p>
+
+      <div class="form-group">
+        <label>Специализация</label>
+        <select id="specSelect">
+          <option value="">— Выберите специалиста —</option>
+          <option>Кардиолог</option>
+          <option>Терапевт</option>
+          <option>Стоматолог</option>
+          <option>Невролог</option>
+          <option>Педиатр</option>
+          <option>Гинеколог</option>
+          <option>Уролог</option>
+          <option>Офтальмолог</option>
+          <option>Ортопед</option>
+          <option>Пульмонолог</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Ваше имя</label>
+        <input type="text" placeholder="Фамилия Имя Отчество" id="patientName">
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Телефон</label>
+          <input type="tel" placeholder="+998 __ ___ __ __" id="patientPhone">
+        </div>
+        <div class="form-group">
+          <label>Дата рождения</label>
+          <input type="date" id="patientBirth">
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Дата приёма</label>
+          <input type="date" id="appointDate">
+        </div>
+        <div class="form-group">
+          <label>Удобное время</label>
+          <select id="appointTime">
+            <option>08:00 – 09:00</option>
+            <option>09:00 – 10:00</option>
+            <option>10:00 – 11:00</option>
+            <option>11:00 – 12:00</option>
+            <option>14:00 – 15:00</option>
+            <option>15:00 – 16:00</option>
+            <option>16:00 – 17:00</option>
+            <option>17:00 – 18:00</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Жалобы / Комментарий</label>
+        <textarea rows="3" placeholder="Опишите симптомы или причину обращения..." id="patientNote"></textarea>
+      </div>
+
+      <button class="btn btn-primary" style="width:100%; justify-content:center; padding:14px; font-size:15px; margin-top:4px;" onclick="submitForm()">
+        Подтвердить запись
+      </button>
+    </div>
+
+    <div id="successState" class="success-state" style="display:none;">
+      <div class="success-icon">✅</div>
+      <h3>Вы успешно записаны!</h3>
+      <p style="margin-top:8px;">Подтверждение придёт на ваш номер телефона в течение нескольких минут.</p>
+      <p style="margin-top:16px; font-size:13px;">Если потребуется изменить время, позвоните нам:<br><strong>+998 71 231-05-18</strong></p>
+      <button class="btn btn-primary" style="margin-top:24px; padding:12px 28px;" onclick="closeModal()">Закрыть</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Set default dates
+  const today = new Date().toISOString().split('T')[0];
+  document.getElementById('searchDate').value = today;
+  document.getElementById('appointDate').value = today;
+
+  // Tab switching
+  document.querySelectorAll('.stab').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.stab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    });
+  });
+
+  function openModal() {
+    document.getElementById('modalOverlay').classList.add('open');
+    document.getElementById('formState').style.display = 'block';
+    document.getElementById('successState').style.display = 'none';
+    document.getElementById('modalSubtitle').textContent = 'Заполните форму — мы свяжемся с вами для подтверждения';
+  }
+
+  function openModalForDoctor(name, spec) {
+    openModal();
+    document.getElementById('modalSubtitle').textContent = 'Запись к ' + name;
+    const sel = document.getElementById('specSelect');
+    for (let i = 0; i < sel.options.length; i++) {
+      if (sel.options[i].text === spec) { sel.selectedIndex = i; break; }
+    }
+  }
+
+  function closeModal() {
+    document.getElementById('modalOverlay').classList.remove('open');
+  }
+
+  function handleOverlayClick(e) {
+    if (e.target === document.getElementById('modalOverlay')) closeModal();
+  }
+
+  function submitForm() {
+    const name = document.getElementById('patientName').value.trim();
+    const phone = document.getElementById('patientPhone').value.trim();
+    if (!name || !phone) {
+      alert('Пожалуйста, заполните имя и телефон');
+      return;
+    }
+    document.getElementById('formState').style.display = 'none';
+    document.getElementById('successState').style.display = 'block';
+  }
+
+  // Smooth scroll
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const id = a.getAttribute('href');
+      if (id.length > 1 && document.querySelector(id)) {
+        e.preventDefault();
+        document.querySelector(id).scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
